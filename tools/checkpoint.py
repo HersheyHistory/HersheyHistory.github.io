@@ -2,6 +2,8 @@
 Checkpoints: frozen, named copies of the game's site list.
 
 public/landmarks.json is the DRAFT. Editing it changes nothing players see.
+The site editor (/editor/ on Netlify, see EDITOR-SETUP.md) does all of this
+without the command line; this tool is for doing it by hand.
 Players see the newest checkpoint; earlier ones stay playable from the
 /checkpoints/ page. Preview the draft at  <site>/?checkpoint=draft
 
@@ -66,6 +68,8 @@ def problems_with_sites(sites, label):
         seen_ids.add(site.get("id"))
         if not site.get("title"):
             problems.append(f"{where}: has no TITLE.")
+        if not site.get("thenImage"):
+            problems.append(f"{where}: has no THEN PHOTO.")
         for field in ("lat", "lng"):
             if not isinstance(site.get(field), (int, float)):
                 problems.append(f"{where}: has no {'LATITUDE' if field == 'lat' else 'LONGITUDE'}.")
@@ -79,10 +83,16 @@ def problems_with_sites(sites, label):
 
 
 def cmd_create(args):
-    sites = json.loads(DRAFT.read_text(encoding="utf-8"))
-    problems = problems_with_sites(sites, "landmarks.json")
-    if problems:
-        print("Not creating a checkpoint. Fix these first:\n  " + "\n  ".join(problems))
+    draft = json.loads(DRAFT.read_text(encoding="utf-8"))
+    # Unfinished sites stay out of the checkpoint, as they do in the site editor.
+    sites, held_back = [], []
+    for site in draft:
+        problems = problems_with_sites([site], "landmarks.json")
+        (held_back if problems else sites).append((site, problems) if problems else site)
+    for _site, problems in held_back:
+        print("Left out, not finished:\n  " + "\n  ".join(problems))
+    if not sites:
+        print("Not creating a checkpoint: no site in landmarks.json is finished.")
         return 1
 
     checkpoints = load_index()
@@ -101,7 +111,11 @@ def cmd_create(args):
             return 1
 
     CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(DRAFT, CHECKPOINT_DIR / f"{cp_id}.json")
+    if held_back:
+        text = json.dumps(sites, indent=2, ensure_ascii=False) + "\n"
+        (CHECKPOINT_DIR / f"{cp_id}.json").write_text(text, encoding="utf-8")
+    else:
+        shutil.copyfile(DRAFT, CHECKPOINT_DIR / f"{cp_id}.json")
     entry = {
         "id": cp_id,
         "name": args.name.strip(),

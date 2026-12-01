@@ -1,0 +1,16 @@
+# Netlify hosts the site editor (/editor/) and its server code (/api/...),
+# which saves to the GitHub repository. Players still use
+# https://hersheyhistory.github.io/, built by GitHub Actions; this Netlify
+# copy of the game works too. Setup steps: EDITOR-SETUP.md.
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Skip rebuilding for saves that only touch the draft or add photos: the
+  # editor and the draft preview read those straight from GitHub.
+  ignore = "bash tools/netlify-ignore.sh"
+
+[functions]
+  node_bundler = "esbuild"
+
+[build.environment]
+  NODE_VERSION = "20"

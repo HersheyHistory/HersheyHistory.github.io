@@ -8,6 +8,12 @@ exactly what GitHub builds:
 
 npx vite build
 
+SITE EDITOR (since December 2026)
+
+Volunteers change sites and photos at /editor/ on the Netlify copy of the site.
+Setup and how it behaves: EDITOR-SETUP.md. The steps below do the same job by
+hand.
+
 CHECKPOINTS (since December 2026)
 
 public/landmarks.json is now the DRAFT. Changing it alone changes nothing
