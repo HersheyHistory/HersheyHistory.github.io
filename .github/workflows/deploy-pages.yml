@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [master]
+    # The site editor saves the draft and adds photos many times a day. Players
+    # see neither until a checkpoint is published, which touches
+    # public/content/ and so does rebuild.
+    paths-ignore:
+      - "public/landmarks.json"
+      - "public/images/**"
   workflow_dispatch:
 
 # Let the workflow publish to Pages, but nothing else.

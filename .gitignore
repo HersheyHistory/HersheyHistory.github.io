@@ -4,3 +4,5 @@ dist/
 
 # scratch copy of landmarks.json for non-technical review (tools/landmarks_to_text.py)
 landmarks-review.txt
+__pycache__/
+.netlify/
