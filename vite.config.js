@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
@@ -10,4 +11,13 @@ const base = process.env.VITE_BASE_PATH || "/";
 export default defineConfig({
   base,
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      // The game, and the page listing every published set of sites.
+      input: {
+        main: resolve(__dirname, "index.html"),
+        checkpoints: resolve(__dirname, "checkpoints/index.html"),
+      },
+    },
+  },
 });

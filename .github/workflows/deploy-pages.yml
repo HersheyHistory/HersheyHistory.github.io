@@ -29,6 +29,11 @@ jobs:
 
       - run: npm ci
 
+      # Stop the deploy if any published checkpoint points at a photo that is
+      # missing, so a renamed or deleted file can't break an older set of sites.
+      - name: Check checkpoints
+        run: python3 tools/checkpoint.py check
+
       # Ask GitHub where this repository's Pages site lives, rather than
       # writing the path in: "/hershey-02" for a project site, "" for a
       # <owner>.github.io site at the root. The build then follows the
