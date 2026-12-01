@@ -7,6 +7,14 @@ A site needs **both** a `thenImage` and a `nowImage` to show the Then & Now
 slider. With only one photo it displays that photo alone; with none it falls
 back to a decorative gradient.
 
+## Never rename, replace or delete a photo here
+
+Every published checkpoint (`public/content/checkpoints/`) shares this folder.
+A checkpoint published months ago may still show a photo the current draft no
+longer uses. To change a photo, add the new one under a new file name and point
+`landmarks.json` at it. `python tools/checkpoint.py check` (also run by the
+deploy workflow) fails if any checkpoint's photo is missing.
+
 ## Currently in the game
 
 | Site | then | now |

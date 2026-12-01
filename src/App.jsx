@@ -3,6 +3,18 @@ import L from "leaflet";
 import ThenNowSlider from "./ThenNowSlider.jsx";
 import { assetUrl } from "./assetUrl.js";
 import {
+  DRAFT_ID,
+  checkpointsPageUrl,
+  clearProgress,
+  formatDate,
+  loadCheckpointIndex,
+  loadSites,
+  playUrl,
+  readProgress,
+  requestedCheckpointId,
+  writeProgress,
+} from "./content.js";
+import {
   ArrowRight,
   Award,
   BookOpen,
@@ -194,7 +206,12 @@ export default function App() {
   const [lastLocationPoints, setLastLocationPoints] = useState(0);
   const [lastYearPoints, setLastYearPoints] = useState(0);
   const [lastYearGuess, setLastYearGuess] = useState(null);
-  const [landmarks, setLandmarks] = useState(null);
+  // The site list being played and where it came from:
+  // { id, meta (its checkpoints.json entry, or null), sites, isPreview, isNewest }
+  const [content, setContent] = useState(null);
+  const [checkpoints, setCheckpoints] = useState([]);
+  // A game left unfinished on this device: { content, progress } or null.
+  const [resumeOffer, setResumeOffer] = useState(null);
   const [loadError, setLoadError] = useState(null);
   const [sliderValue, setSliderValue] = useState(50);
   const [isMapExpanded, setIsMapExpanded] = useState(false);
@@ -209,34 +226,80 @@ export default function App() {
   const collapsedViewRef = useRef(null);
   const wasMapExpandedRef = useRef(false);
 
+  const landmarks = content && content.sites;
   const site = landmarks && landmarks[roundIndex];
   const totalScore = scores.reduce((sum, points) => sum + points, 0);
 
-  // Load the landmark data.
+  // Load the checkpoint list, then the sites to play: the checkpoint named in
+  // the address, else the newest. Also look for an unfinished game.
   useEffect(() => {
     let cancelled = false;
-    fetch(assetUrl("landmarks.json"))
-      .then((res) => {
-        if (!res.ok) throw Error("Unable to load landmark data");
-        return res.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data) || data.length === 0)
-          throw Error("Landmark data is empty");
-        if (cancelled) return;
-        setLandmarks(data);
-        setLoadError(null);
-      })
-      .catch(() => {
-        if (cancelled) return;
-        setLoadError(
-          "Unable to load landmark data. Serve this folder over HTTP and try again.",
-        );
+    (async () => {
+      const requested = requestedCheckpointId();
+      const index = await loadCheckpointIndex();
+      const newestId = index.length ? index[0].id : DRAFT_ID;
+      const describe = (id, sites) => ({
+        id,
+        meta: index.find((c) => c.id === id) || null,
+        sites,
+        isPreview: id === DRAFT_ID && requested === DRAFT_ID,
+        isNewest: id === newestId,
       });
+
+      const id = requested ?? newestId;
+      if (id !== DRAFT_ID && !index.some((c) => c.id === id)) {
+        throw Error(
+          "That set of sites isn't available. It may have been mistyped in the link.",
+        );
+      }
+      const current = describe(id, await loadSites(id));
+
+      // Offer to continue an unfinished game, unless the link asked for a
+      // different set of sites on purpose.
+      let offer = null;
+      const saved = readProgress();
+      if (
+        saved &&
+        saved.checkpointId !== DRAFT_ID &&
+        (requested == null || requested === saved.checkpointId) &&
+        index.some((c) => c.id === saved.checkpointId)
+      ) {
+        let savedContent = current;
+        if (saved.checkpointId !== id) {
+          savedContent = await loadSites(saved.checkpointId)
+            .then((sites) => describe(saved.checkpointId, sites))
+            .catch(() => null);
+        }
+        if (savedContent && saved.scores.length < savedContent.sites.length) {
+          offer = { content: savedContent, progress: saved };
+        }
+      }
+
+      if (cancelled) return;
+      setCheckpoints(index);
+      setContent(current);
+      setResumeOffer(offer);
+      setLoadError(null);
+    })().catch((err) => {
+      if (cancelled) return;
+      setLoadError(
+        err && /isn't available/.test(err.message)
+          ? err.message
+          : "Unable to load landmark data. Serve this folder over HTTP and try again.",
+      );
+    });
     return () => {
       cancelled = true;
     };
   }, []);
+
+  // Remember progress on this device after every guess, so closing the
+  // browser mid-hunt doesn't lose the game. Never for a draft preview.
+  useEffect(() => {
+    if (!content || content.id === DRAFT_ID) return;
+    if (phase === "finished") clearProgress();
+    else if (scores.length > 0) writeProgress(content.id, scores, distances);
+  }, [content, phase, scores, distances]);
 
   // Build a fresh map for each round, and again when the phase swaps the map
   // between the guess layout and the answer layout.
@@ -379,9 +442,19 @@ export default function App() {
             {loadError ? "Landmarks unavailable" : "Loading landmarks..."}
           </h1>
           {loadError && (
-            <p className="mt-3 text-sm leading-relaxed text-[#3c2415]/70">
-              {loadError}
-            </p>
+            <>
+              <p className="mt-3 text-sm leading-relaxed text-[#3c2415]/70">
+                {loadError}
+              </p>
+              <p className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm font-bold">
+                <a href={playUrl(null, { newest: true })} className="text-[#8b5a2b] underline decoration-[#d4a574] decoration-2 underline-offset-2">
+                  Play the newest sites
+                </a>
+                <a href={checkpointsPageUrl()} className="text-[#8b5a2b] underline decoration-[#d4a574] decoration-2 underline-offset-2">
+                  See every set of sites
+                </a>
+              </p>
+            </>
           )}
         </div>
       </div>
@@ -416,7 +489,22 @@ export default function App() {
   const lastTotal = lastLocationPoints + lastYearPoints;
 
   const startHunt = () => {
+    clearProgress();
+    setResumeOffer(null);
     setSliderValue(50);
+    setPhase("playing");
+  };
+
+  const continueGame = () => {
+    const { content: savedContent, progress } = resumeOffer;
+    setContent(savedContent);
+    setScores(progress.scores);
+    setDistances(progress.distances);
+    setRoundIndex(progress.scores.length);
+    setGuess(null);
+    setYearGuess("");
+    setSliderValue(50);
+    setResumeOffer(null);
     setPhase("playing");
   };
 
@@ -484,6 +572,7 @@ export default function App() {
   };
 
   const restart = () => {
+    clearProgress();
     setRoundIndex(0);
     setScores([]);
     setDistances([]);
@@ -632,6 +721,51 @@ export default function App() {
         {/* ---------------------------------------------------------- LAUNCH */}
         {phase === "intro" && (
           <div className="hhh-intro max-w-[760px] mx-auto">
+            {content.isPreview && (
+              <div className="mb-4 rounded-2xl border-2 border-dashed border-[#8b5a2b] bg-white px-5 py-3 text-[14px] leading-relaxed">
+                <b>Preview of unpublished changes.</b> Players can't see these
+                sites yet, and this game isn't saved.
+              </div>
+            )}
+            {!content.isPreview && content.meta && !content.isNewest && (
+              <div className="mb-4 rounded-2xl border border-[#d4a574]/60 bg-white px-5 py-3 text-[14px] leading-relaxed">
+                You're playing an earlier set of sites:{" "}
+                <b>{content.meta.name}</b>, from{" "}
+                {formatDate(content.meta.publishedAt)}.{" "}
+                <a
+                  href={playUrl(null, { newest: true })}
+                  className="font-bold text-[#8b5a2b] underline decoration-[#d4a574] decoration-2 underline-offset-2"
+                >
+                  Play the newest sites
+                </a>
+              </div>
+            )}
+            {resumeOffer && (
+              <div className="hhh-resume mb-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#3c2415] px-5 py-4 text-[#fff8e7] shadow-[0_12px_32px_rgba(60,36,21,0.2)]">
+                <div>
+                  <div className="text-[11px] font-black tracking-[0.18em] text-[#d4a574]">
+                    YOU HAVE A HUNT IN PROGRESS
+                  </div>
+                  <div className="mt-1 text-[15px]">
+                    Site {resumeOffer.progress.scores.length + 1} of{" "}
+                    {resumeOffer.content.sites.length} •{" "}
+                    {resumeOffer.progress.scores
+                      .reduce((sum, points) => sum + points, 0)
+                      .toLocaleString("en-US")}{" "}
+                    points so far
+                    {resumeOffer.content.id !== content.id &&
+                      resumeOffer.content.meta &&
+                      ` • ${resumeOffer.content.meta.name}`}
+                  </div>
+                </div>
+                <button
+                  onClick={continueGame}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#d4a574] px-6 py-3 text-[13px] font-black tracking-widest text-[#3c2415] transition hover:bg-[#e6c89a]"
+                >
+                  CONTINUE <ArrowRight className="h-4 w-4" />
+                </button>
+              </div>
+            )}
             <div className="bg-white rounded-[24px] border border-[#d4a574]/40 shadow-[0_20px_60px_rgba(60,36,21,0.12)] overflow-hidden">
               <div className="h-2 w-full bg-gradient-to-r from-[#3c2415] via-[#d4a574] to-[#3c2415]" />
               <div className="hhh-intro-content p-7 md:p-10">
@@ -682,12 +816,21 @@ export default function App() {
                     onClick={startHunt}
                     className="inline-flex items-center gap-2 bg-[#3c2415] text-[#fff8e7] hover:bg-[#2a190e] transition rounded-full px-7 py-3.5 font-black tracking-widest text-[13px] shadow-[0_8px_20px_rgba(60,36,21,0.25)]"
                   >
-                    START HUNT <ArrowRight className="w-4 h-4" />
+                    {resumeOffer ? "START OVER" : "START HUNT"}{" "}
+                    <ArrowRight className="w-4 h-4" />
                   </button>
                   <div className="inline-flex items-center gap-2 text-[15px] text-[#3c2415]/70">
                     <Info className="w-5 h-5 shrink-0" /> {landmarks.length}{" "}
                     historic sites • No login needed
                   </div>
+                  {checkpoints.length > 1 && (
+                    <a
+                      href={checkpointsPageUrl()}
+                      className="text-[15px] font-bold text-[#8b5a2b] underline decoration-[#d4a574] decoration-2 underline-offset-2 hover:text-[#3c2415]"
+                    >
+                      Earlier sets of sites
+                    </a>
+                  )}
                 </div>
 
                 <div className="mt-6 rounded-2xl border border-[#d4a574]/30 bg-[#fff8e7] px-5 py-4">

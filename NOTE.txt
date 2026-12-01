@@ -1,4 +1,3 @@
-
 The game lives at https://hersheyhistory.github.io/ and is built by GitHub
 Actions from HersheyHistory/HersheyHistory.github.io. Publishing is just:
 
@@ -8,3 +7,28 @@ The site is at the root of its address, so a plain build on the laptop is
 exactly what GitHub builds:
 
 npx vite build
+
+CHECKPOINTS (since December 2026)
+
+public/landmarks.json is now the DRAFT. Changing it alone changes nothing
+players see. Players get the newest CHECKPOINT, a frozen copy of the site list.
+
+  1. Edit public/landmarks.json and add photos to public/images/.
+  2. Preview it:  npm run dev, then open  http://localhost:5173/?checkpoint=draft
+     (or, once pushed, https://hersheyhistory.github.io/?checkpoint=draft)
+  3. Freeze it:   python tools/checkpoint.py create "Holiday tour 2026" --note "Adds the Round Barn" --by "Gary"
+  4. git add -A && git commit -m "Publish Holiday tour 2026" && git push origin master
+
+  python tools/checkpoint.py list     shows every checkpoint, newest first
+  python tools/checkpoint.py check    verifies them (GitHub runs this too)
+
+Every checkpoint stays playable at https://hersheyhistory.github.io/checkpoints/
+
+PHOTOS ARE ONLY EVER ADDED. Every checkpoint shares public/images/, so never
+rename, overwrite or delete a photo a checkpoint uses. To change a photo, add
+it under a new name (e.g. hotel-hershey-then-2026-12.jpg) and point the draft
+at the new name. The check step stops the deploy if a checkpoint's photo is
+missing.
+
+The game also remembers an unfinished hunt on the player's own device and
+offers CONTINUE when they come back, on the set of sites they started.
