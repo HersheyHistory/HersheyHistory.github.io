@@ -8,14 +8,19 @@ Players keep using https://hersheyhistory.github.io/.
 This is a one-time job of about 20 minutes. You need:
 
 - a Netlify account (the free plan is enough)
-- to be able to create a GitHub token for the HersheyHistory organization
-  (an organization owner may have to approve it)
+- the sign-in for the **HersheyHistory** GitHub account, which owns the
+  repository. It's a personal account, not an organization, so only someone
+  signed in as HersheyHistory can let Netlify in (step 1) and make the key
+  (step 2). Being a collaborator on the repository isn't enough for either.
 
 ## 1. Connect the repository to Netlify
 
 1. In Netlify, choose **Add new site → Import an existing project → GitHub**.
 2. Pick **HersheyHistory/HersheyHistory.github.io**. If it isn't listed, use
-   **Configure the Netlify app on GitHub** and give Netlify access to it.
+   **Configure the Netlify app on GitHub**. GitHub then asks where to install
+   Netlify: choose the **HersheyHistory** account (you must be signed in to
+   GitHub as HersheyHistory to see it), then *Only select repositories* →
+   `HersheyHistory.github.io`. This is needed only once.
 3. Leave the build settings as Netlify fills them in. They come from
    `netlify.toml`: build command `npm run build`, publish directory `dist`.
 4. Deploy. The editor will say it isn't set up yet until steps 2 to 4 are done.
@@ -28,8 +33,10 @@ This is a one-time job of about 20 minutes. You need:
 The editor saves changes to GitHub with this key. It never reaches anyone's
 browser.
 
-1. Go to https://github.com/settings/personal-access-tokens/new (a
-   *fine-grained* token).
+1. Signed in to GitHub **as HersheyHistory**, go to
+   https://github.com/settings/personal-access-tokens/new (a *fine-grained*
+   token). A token made from a collaborator's own account can't be limited to
+   this repository.
 2. **Token name:** `Hershey History Hunt editor`.
 3. **Resource owner:** `HersheyHistory`.
 4. **Expiration:** the longest allowed. Put a reminder in your calendar to
@@ -38,8 +45,7 @@ browser.
    `HersheyHistory.github.io`.
 6. **Permissions → Repository permissions → Contents:** *Read and write*.
    Nothing else.
-7. Generate it and copy it. If GitHub says it needs approval, ask an owner of
-   the HersheyHistory organization to approve it.
+7. Generate it and copy it. GitHub shows it only once.
 
 ## 3. Make a password for each volunteer
 
