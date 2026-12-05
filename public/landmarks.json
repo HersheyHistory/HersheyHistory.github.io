@@ -3,6 +3,9 @@
     "id": 1,
     "title": "Test site",
     "shortTitle": "Test site",
-    "archiveLinks": []
+    "lat": 40.287651,
+    "lng": -76.648419,
+    "archiveLinks": [],
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.287651%2C-76.648419"
   }
 ]
