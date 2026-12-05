@@ -1,37 +1,5 @@
 [
   {
-    "id": 2,
-    "title": "A Giant field near Hershey",
-    "shortTitle": "Giant field",
-    "photoYear": 1929,
-    "nowYear": 2026,
-    "yearScoring": "Circa 1929",
-    "lat": 40.267189,
-    "lng": -76.647889,
-    "hint": "You could once buy a car here.\n\nYou can grocery shop here now in this giant field south of Hershey\n\nMovies used to be close by but now you can see a doctor where the movies were.\n\nThe date you are guessing is when the image was taken. It is probably more recent than you think, so look at the buildings and houses.",
-    "history": "There is very little in this photograph that remains, but there ARE some things still there. What you are trying to find is the house in the yellow circle (not because it is important, but because it is still here and can be identified). This is a major intersection in Derry Township and now has a traffic light. If you live in the Hershey Area you may have been at this intersection to eat or shop. There have been 2 large businesses on the triangular corner in the past 40 years or so.",
-    "historicLabel": "The Intersection",
-    "modernLabel": "743 and Cocoa Avenue",
-    "thenImage": "images/giant-field-then.jpg",
-    "nowImage": "images/giant-field-now.jpg",
-    "fullHistory": "There is very little in this photograph that remains, but there ARE some things still there. What you are trying to find is the house in the yellow circle (not because it is important, but because it is still here and can be identified).\n\nThis is a major intersection in Derry Township and now has a traffic light. If you live in the Hershey Area you may have been at this intersection to eat or shop. There have been 2 large businesses on the triangular corner in the past 40 years or so.",
-    "archiveLinks": [
-      {
-        "label": "Search the Historical Society archive",
-        "url": "https://hersheyhistory.pastperfectonline.com/AdvancedSearch?advanceSearchActivated=False&firstTimeSearch=False&search_include_photos=true&search_include_creators=true&search_include_people=true&search_include_containers=true&searchcat_1=&searchcat_2=&searchcat_3=&searchcat_4=&searchcat_5=743+cocoa&searchcat_6=&searchcat_7=&searchcat_8=&searchcat_9=&searchcat_10=&searchcat_11=&searchcat_12=&actionType=Search"
-      }
-    ],
-    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.267189%2C-76.647889",
-    "thenFocus": {
-      "x": 0.588,
-      "y": 0.101
-    },
-    "nowFocus": {
-      "x": 0.557,
-      "y": 0.14
-    }
-  },
-  {
     "id": 3,
     "title": "The State Police Academy",
     "shortTitle": "Police Academy",
