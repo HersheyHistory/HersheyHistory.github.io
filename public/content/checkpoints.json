@@ -1,6 +1,14 @@
 {
   "checkpoints": [
     {
+      "id": "2026-12-06-gary-s-test",
+      "name": "gary's test",
+      "publishedAt": "2026-12-06",
+      "siteCount": 4,
+      "note": "gary's test",
+      "publishedBy": "Gary"
+    },
+    {
       "id": "2026-12-05-original-set-of-sites",
       "name": "Original set of sites",
       "publishedAt": "2026-12-05",
