@@ -1,29 +1,5 @@
 [
   {
-    "id": 1,
-    "title": "The Hotel Hershey",
-    "shortTitle": "Hotel Hershey",
-    "photoYear": 1960,
-    "nowYear": 2026,
-    "yearScoring": "Circa 1960",
-    "lat": 40.299722,
-    "lng": -76.659722,
-    "hint": "There are two reflecting pools behind this building that used to be the town water supply, each pool is 13 feet deep holding 1 million gallons.\n\nThe property has been expanded greatly over the years.\n\nA “hill climb” car race was held behind it for many years.\n\nYou are guessing the year the photo was taken, not when the hotel was built (Hint-look at the cars)",
-    "history": "This building still remains, is still beautiful, and is used by many, especially during the summer months. It was built during the depression and was designed after a building Milton Hershey saw in the Mediterranean. If you have been to Hershey and looked around you can easily see this building. It sits on “Pat’s Hill”, although the history behind the name of the hill is a mystery.  From this building you can see Hersheypark, the Milton S Hershey Medical Center, the Hershey factory smokestacks, and almost all of Hershey.",
-    "historicLabel": "The Hotel Hershey",
-    "modernLabel": "The Hotel Hershey",
-    "thenImage": "images/hotel-hershey-then.jpg",
-    "nowImage": "images/hotel-hershey-now.jpg",
-    "fullHistory": "It originally had 170 rooms\nIt was completed during the depression, one of many projects M S Hershey did to both build things cheaply and keep people employed. Other 1930s projects included the Hershey Arena (now Hersheypark Arena) and the Hershey Community Center, which still remains but is not open to the public.\nIt was based on a 30 room hotel Mr Hershey saw in the Mediterranean that overlooked the ocean.\nDuring the depression it was reportedly so empty that someone rode a horse across the lobby and down the hallways. \nThe Circular Dining Room was built so nobody would have to sit in a corner (nobody puts Baby in a corner!). Nobody had a bad seat. \nThe Fountain Lobby was based on Mr Hershey’s love of Cuba, where he had a large sugar plantation.\nIt is currently an AAA Four Diamond rated resort.",
-    "archiveLinks": [
-      {
-        "label": "Search the Historical Society archive",
-        "url": "https://hersheyhistory.pastperfectonline.com/bysearchterm?keyword=Hotel%20Hershey"
-      }
-    ],
-    "googleMapUrl": "https://www.google.com/maps/place/40%C2%B017'59.0%22N+76%C2%B039'35.0%22W/@40.2992542,-76.6616306,448a,35y,19.18h,16.6t/data=!3m1!1e3!4m4!3m3!8m2!3d40.29972!4d-76.65972?entry=ttu&g_ep=EgoyMDI2MDkyNy4xIKXMDSoASAFQAw%3D%3D"
-  },
-  {
     "id": 2,
     "title": "A Giant field near Hershey",
     "shortTitle": "Giant field",
@@ -54,6 +30,30 @@
       "x": 0.557,
       "y": 0.14
     }
+  },
+  {
+    "id": 1,
+    "title": "The Hotel Hershey",
+    "shortTitle": "Hotel Hershey",
+    "photoYear": 1960,
+    "nowYear": 2026,
+    "yearScoring": "Circa 1960",
+    "lat": 40.299722,
+    "lng": -76.659722,
+    "hint": "There are two reflecting pools behind this building that used to be the town water supply, each pool is 13 feet deep holding 1 million gallons.\n\nThe property has been expanded greatly over the years.\n\nA “hill climb” car race was held behind it for many years.\n\nYou are guessing the year the photo was taken, not when the hotel was built (Hint-look at the cars)",
+    "history": "This building still remains, is still beautiful, and is used by many, especially during the summer months. It was built during the depression and was designed after a building Milton Hershey saw in the Mediterranean. If you have been to Hershey and looked around you can easily see this building. It sits on “Pat’s Hill”, although the history behind the name of the hill is a mystery.  From this building you can see Hersheypark, the Milton S Hershey Medical Center, the Hershey factory smokestacks, and almost all of Hershey.",
+    "historicLabel": "The Hotel Hershey",
+    "modernLabel": "The Hotel Hershey",
+    "thenImage": "images/hotel-hershey-then.jpg",
+    "nowImage": "images/hotel-hershey-now.jpg",
+    "fullHistory": "It originally had 170 rooms\nIt was completed during the depression, one of many projects M S Hershey did to both build things cheaply and keep people employed. Other 1930s projects included the Hershey Arena (now Hersheypark Arena) and the Hershey Community Center, which still remains but is not open to the public.\nIt was based on a 30 room hotel Mr Hershey saw in the Mediterranean that overlooked the ocean.\nDuring the depression it was reportedly so empty that someone rode a horse across the lobby and down the hallways. \nThe Circular Dining Room was built so nobody would have to sit in a corner (nobody puts Baby in a corner!). Nobody had a bad seat. \nThe Fountain Lobby was based on Mr Hershey’s love of Cuba, where he had a large sugar plantation.\nIt is currently an AAA Four Diamond rated resort.",
+    "archiveLinks": [
+      {
+        "label": "Search the Historical Society archive",
+        "url": "https://hersheyhistory.pastperfectonline.com/bysearchterm?keyword=Hotel%20Hershey"
+      }
+    ],
+    "googleMapUrl": "https://www.google.com/maps/place/40%C2%B017'59.0%22N+76%C2%B039'35.0%22W/@40.2992542,-76.6616306,448a,35y,19.18h,16.6t/data=!3m1!1e3!4m4!3m3!8m2!3d40.29972!4d-76.65972?entry=ttu&g_ep=EgoyMDI2MDkyNy4xIKXMDSoASAFQAw%3D%3D"
   },
   {
     "id": 3,
