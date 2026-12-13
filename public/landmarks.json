@@ -1,29 +1,5 @@
 [
   {
-    "id": 3,
-    "title": "The State Police Academy",
-    "shortTitle": "Police Academy",
-    "photoYear": 1955,
-    "nowYear": 2026,
-    "yearScoring": "Circa 1955",
-    "lat": 40.280889,
-    "lng": -76.646667,
-    "hint": "There was a shooting range behind this building!\n\nThe horses were for the occupants to use as part of their jobs.\n\nYou can swim near here.\n\nIf you were a Hershey student you may have gone to school near here too for all grades.\n\nThe date is the date of the image. The car should help a bit.",
-    "history": "The Pennsylvania State Police Training School opened on July 1, 1924. The building has been gone for decades, but the occupants moved to a new, larger building that is still in Derry Township on March 2, 1960, and now are building an even newer one. There was also a building with this one that boarded horses for the occupants (it is not a farm!). \nAn addition to the State Police Academy was dedicated April 9, 1970, doubling capacity to 200 resident students. The Marquee Building is scheduled to open in spring 2027, and the full overhaul of the Pennsylvania State Police Academy is expected to be complete in 2028 at a cost of close to $400 million.",
-    "historicLabel": "The State Police Academy",
-    "modernLabel": "The Site",
-    "thenImage": "images/police-academy-then.jpg",
-    "nowImage": "images/police-academy-now.png",
-    "fullHistory": "The Pennsylvania State Police Training School opened on July 1, 1924. The building has been gone for decades, but the occupants moved to a new, larger building that is still in Derry Township on March 2, 1960, and now are building an even newer one. There was also a building with this one that boarded horses for the occupants (it is not a farm!). \nAn addition to the State Police Academy was dedicated April 9, 1970, doubling capacity to 200 resident students. The Marquee Building is scheduled to open in spring 2027, and the full overhaul of the Pennsylvania State Police Academy is expected to be complete in 2028 at a cost of close to $400 million.",
-    "archiveLinks": [
-      {
-        "label": "Search the Historical Society archive",
-        "url": "https://hersheyhistory.pastperfectonline.com/AdvancedSearch?advanceSearchActivated=False&firstTimeSearch=False&search_include_photos=true&search_include_creators=true&search_include_people=true&search_include_containers=true&searchcat_1=&searchcat_2=&searchcat_3=&searchcat_4=&searchcat_5=police+academy&searchcat_6=&searchcat_7=&searchcat_8=&searchcat_9=&searchcat_10=&searchcat_11=&searchcat_12=&actionType=Search"
-      }
-    ],
-    "googleMapUrl": "https://google.com/maps/place/40%C2%B016'51.2%22N+76%C2%B038'48.0%22W/@40.2808949,-76.6468364,123a,86.4y,31.95h,103.6t/data=!3m7!1e1!3m5!1sVq7TcBTPpEpupmXA5NGoqg!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D-13.602522506223906%26panoid%3DVq7TcBTPpEpupmXA5NGoqg%26yaw%3D31.946070142163673!7i13312!8i6656!4m4!3m3!8m2!3d40.28089!4d-76.64667?entry=ttu&g_ep=EgoyMDI2MDkyNy4xIKXMDSoASAFQAw%3D%3D"
-  },
-  {
     "id": 4,
     "title": "The Hocker House",
     "shortTitle": "Hocker House",
