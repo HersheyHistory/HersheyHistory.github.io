@@ -34,7 +34,12 @@
     "modernLabel": "Sand beach road bridge is now boat house Road Park.",
     "thenImage": "images/sand-beach-covered-bridge-then-2026-12-14-hexp.jpg",
     "nowImage": "images/sand-beach-covered-bridge-now-2026-12-14-tixv.jpg",
-    "archiveLinks": [],
+    "archiveLinks": [
+      {
+        "label": "Search the Historical Society archive",
+        "url": "https://hersheyhistory.pastperfectonline.com/photo/3A078B9C-EC7F-444C-8814-514653110831"
+      }
+    ],
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.308897%2C-76.666138"
   }
 ]
