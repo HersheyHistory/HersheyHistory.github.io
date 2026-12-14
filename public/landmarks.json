@@ -51,7 +51,12 @@
     "historicLabel": "Circa 1980s",
     "thenImage": "images/this-one-hasn-t-changed-much-so-if-you-k-2026-12-14-o3tv.jpg",
     "fullHistory": "The land and building were part of a swap when the McKinley School was closed. ",
-    "archiveLinks": [],
+    "archiveLinks": [
+      {
+        "label": "Search the Historical Society archive",
+        "url": "https://hersheyhistory.pastperfectonline.com/Media/0F0ACF95-45F6-427C-93AB-091259478130"
+      }
+    ],
     "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.28427%2C-76.647373"
   }
 ]
