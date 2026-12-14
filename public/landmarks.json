@@ -27,9 +27,12 @@
     "shortTitle": "Sand beach covered bridge",
     "photoYear": 1964,
     "nowYear": 2026,
+    "lat": 40.30907,
+    "lng": -76.665999,
     "modernLabel": "Sand beach road bridge is now boat house Road Park.",
     "thenImage": "images/sand-beach-covered-bridge-then-2026-12-14-hexp.jpg",
     "nowImage": "images/sand-beach-covered-bridge-now-2026-12-14-tixv.jpg",
-    "archiveLinks": []
+    "archiveLinks": [],
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.30907%2C-76.665999"
   }
 ]
