@@ -1,6 +1,14 @@
 {
   "checkpoints": [
     {
+      "id": "2026-12-18-bridges",
+      "name": "Bridges",
+      "publishedAt": "2026-12-18",
+      "siteCount": 3,
+      "note": "Three new sites that correspond to the December Sun article",
+      "publishedBy": "Eric"
+    },
+    {
       "id": "2026-12-06-restore-original",
       "name": "Restore Original",
       "publishedAt": "2026-12-06",

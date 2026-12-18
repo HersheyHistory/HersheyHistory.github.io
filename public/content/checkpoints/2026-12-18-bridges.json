@@ -1,0 +1,71 @@
+[
+  {
+    "id": 1,
+    "title": "The Clifton Covered Bride after a flood",
+    "shortTitle": "The Clifton Covered Bridge",
+    "nowYear": 2026,
+    "yearScoring": "Circa 1870",
+    "lat": 40.230206,
+    "lng": -76.726552,
+    "hint": "This bridge was outside of Hershey but still in Dauphin County.\n\nThis bridge was destroyed in June 1972 by Agnes.\n\nWhen the bridge washed down stream it took out the Vine Street bridge.\n\nThe date should be around the time the bridge was built.",
+    "history": "Note the White House across the stream is on both pictures.",
+    "historicLabel": "The Clifton covered bridge built Circa 1870 is pictured after a flood.",
+    "modernLabel": "All that remains is the post at a boat launch on the Swatara Park.",
+    "thenImage": "images/clifton-covered-bridge-then-2026-12-13-zasx.jpg",
+    "nowImage": "images/clifton-covered-bridge-now-2026-12-14-itze.jpg",
+    "fullHistory": "- The bridge crossed Swatara Creek at the east end of Fulling Mill Road, linking Londonderry Township and Lower Swatara Township, north of Middletown.\n\n- It was a two-span Burr truss bridge about 234 feet long.\n\n- The site is now the Clifton Bridge public boat ramp, which Lower Swatara Township manages. ",
+    "archiveLinks": [
+      {
+        "label": "Search the Historical Society archive",
+        "url": "https://hersheyhistory.pastperfectonline.com/photo/BBDE6215-46F6-41F9-9805-033821366518"
+      }
+    ],
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.230206%2C-76.726552"
+  },
+  {
+    "id": 2,
+    "title": "Sand beach covered bridge",
+    "shortTitle": "Sand beach covered bridge",
+    "photoYear": 1964,
+    "nowYear": 2026,
+    "lat": 40.308897,
+    "lng": -76.666138,
+    "hint": "There is a boat launch as part of the Swatara water trail.\n\nEnter the year the picture was taken as it was being rebuilt.\n\nAfter being rebuilt it burned in 1966.",
+    "history": "The Sand Beach Covered Bridge, also called the Church Ford Covered Bridge, was a 220-foot, two-span Burr arch truss bridge over Swatara Creek. It linked Derry Township and South Hanover Township, about two miles north of Hershey",
+    "historicLabel": "White paint can be seen on the bridge while it was being rebuilt.",
+    "modernLabel": "Sand beach road bridge is now boat house Road Park.",
+    "thenImage": "images/sand-beach-covered-bridge-then-2026-12-14-hexp.jpg",
+    "nowImage": "images/sand-beach-covered-bridge-now-2026-12-14-tixv.jpg",
+    "fullHistory": "The Sand Beach Bridge was a 220-foot, two-span Burr arch truss over Swatara Creek, two miles north of Hershey. \n\nThe state, which owned the bridge, wanted it removed. Citizens and the Theodore Burr Covered Bridge Society of Pennsylvania rallied to save it and persuaded the state to transfer it to Hershey Estates. \n\nA new road and bridge built in the winter of 1961-62 bypassed it, and the old bridge was closed. \n\nHershey Estates funded a rehabilitation that began in 1963 and finished by spring 1964. \nFire destroyed the bridge on September 3, 1966.",
+    "archiveLinks": [
+      {
+        "label": "Search the Historical Society archive",
+        "url": "https://hersheyhistory.pastperfectonline.com/photo/3A078B9C-EC7F-444C-8814-514653110831"
+      }
+    ],
+    "googleMapUrl": "https://www.google.com/maps/search/?api=1&query=40.308897%2C-76.666138"
+  },
+  {
+    "id": 3,
+    "title": "Granada School",
+    "shortTitle": "Granada School",
+    "nowYear": 2026,
+    "yearScoring": "Circa 1980",
+    "lat": 40.28427,
+    "lng": -76.647373,
+    "hint": "If you know the area, you should know the location.",
+    "history": "Milton Hershey wanted this land for the Community Center.  Milton Hershey donated the land and built the new school in exchange for the land where the Community Center is today.",
+    "historicLabel": "Circa 1980s",
+    "modernLabel": "The field in front of the school is now a parking lot",
+    "thenImage": "images/granada-school-after-a-snow-storm-then-2026-12-14-mpnt.jpg",
+    "nowImage": "images/granada-school-after-a-snow-storm-now-2026-12-16-7n67.jpg",
+    "fullHistory": "The M.S. Hershey Consolidated School was dedicated on October 13, 1914, on the first block of East Granada Avenue. It replaced fifteen one-room township schools.  It was the district's grade school building.\n\nA Junior-Senior High School went up next to it on East Granada Avenue, finished in April 1925. A vocational building added in 1930 connected the two.  That means the Granada campus also held junior and senior high students. The Hershey History Center describes the elementary school and the high school as sharing the playground in front of the buildings.\n\nThe 1905 McKinley School housed roughly the first eight grades and the high school before the 1914 consolidation.\n\nThe elementary grades left Granada Avenue when the new Elementary School opened in 1954 on Homestead Road.\n\nThe 1914 Granada building is the district's administration office at 30 E. Granada Ave.",
+    "archiveLinks": [
+      {
+        "label": "Search the Historical Society archive",
+        "url": "https://hersheyhistory.pastperfectonline.com/Media/0F0ACF95-45F6-427C-93AB-091259478130"
+      }
+    ],
+    "googleMapUrl": "https://www.google.com/maps/place/Derry+Township+School+District+Office,+30+E+Granada+Ave+%23200,+Hershey,+PA+17033/@40.2843797,-76.6475779,19z/data=!3m1!1e3!4m6!3m5!1s0x89c8bb35c04ac453:0x1e9e61f3f2ebb823!8m2!3d40.2840538!4d-76.6473464!16s%2Fg%2F1tf9tszw?g_ep=Eg1tbF8yMDI2MTIxM18wIJvbDyoASAJQAg%3D%3D"
+  }
+]
