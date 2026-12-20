@@ -1,6 +1,14 @@
 {
   "checkpoints": [
     {
+      "id": "2026-12-20-bridges",
+      "name": "Bridges",
+      "publishedAt": "2026-12-20",
+      "siteCount": 3,
+      "note": "Three bridge-era sites from the December Sun article, with fairer scoring for the far-away Clifton Covered Bridge.",
+      "publishedBy": "Gary (via Claude)"
+    },
+    {
       "id": "2026-12-18-bridges",
       "name": "Bridges",
       "publishedAt": "2026-12-18",
