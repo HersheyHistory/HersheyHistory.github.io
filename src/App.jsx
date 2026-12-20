@@ -209,7 +209,6 @@ export default function App() {
   // The site list being played and where it came from:
   // { id, meta (its checkpoints.json entry, or null), sites, isPreview, isNewest }
   const [content, setContent] = useState(null);
-  const [checkpoints, setCheckpoints] = useState([]);
   // A game left unfinished on this device: { content, progress } or null.
   const [resumeOffer, setResumeOffer] = useState(null);
   const [loadError, setLoadError] = useState(null);
@@ -276,7 +275,6 @@ export default function App() {
       }
 
       if (cancelled) return;
-      setCheckpoints(index);
       setContent(current);
       setResumeOffer(offer);
       setLoadError(null);
@@ -823,14 +821,6 @@ export default function App() {
                     <Info className="w-5 h-5 shrink-0" /> {landmarks.length}{" "}
                     historic sites • No login needed
                   </div>
-                  {checkpoints.length > 1 && (
-                    <a
-                      href={checkpointsPageUrl()}
-                      className="text-[15px] font-bold text-[#8b5a2b] underline decoration-[#d4a574] decoration-2 underline-offset-2 hover:text-[#3c2415]"
-                    >
-                      Earlier sets of sites
-                    </a>
-                  )}
                 </div>
 
                 <div className="mt-6 rounded-2xl border border-[#d4a574]/30 bg-[#fff8e7] px-5 py-4">
